@@ -1,103 +1,7 @@
-// import React from 'react';
-// import { Box, Typography, Card, CardContent, Avatar, Grid } from '@mui/material';
-// import PersonIcon from '@mui/icons-material/Person';
-// import Carousel from "./components/Carousel";
-// import Button from '@mui/material/Button';
-// import { useNavigate } from 'react-router-dom';
-
-// const images = [
-//   "/images/Top Slider/mining pictures 2.jpg",
-//   "/images/Top Slider/mining pictures 3.jpg",
-//   "/images/Top Slider/mining pictures 4.jpg",
-//   "/images/Top Slider/mining picture 5.jpg",
-//   "/images/slider-03.jpg", // This one is in src, so you can import as before if needed
-//   "/images/Top Slider/mining pictures 6.jpg"
-// ];
-
-// const team = [
-//   {
-//     name: 'S.KAMESWARA RAO',
-//     key: 'rao',
-//     title: 'ENV.ENGINEER & SURVEYOR',
-//     details: 'B.Sc, DEE',
-//     experience: 'Over 24 years of Experience in Mine Survey, Detailed Topographical survey, Environmental Engineering, Environmental & Chemical Laboratories,…',
-//     image: '/images/team/person1.jpg',
-//     more: 'More about KAMESWARA RAO:'
-//   },
-//   {
-//     name: 'Dr.D.N.Gulhane',
-//     key: 'gulhane',
-//     title: 'MINING GEOLOGIST',
-//     details: 'M.Sc.(Min.Explo), M.Phil, Ph.D.(Geology), RQP, FGI',
-//     experience: 'Over 31 years Geological experience in various minerals like Iron ore, Manganese, Lignite, Gold, Diamond, Copper, Chromite, Limestone, Dolomite, Magnesite, Quartz etc…',
-//     image: '/images/team/person2.jpg',
-//     more: 'More about GULHANE:'
-//   }
-//   ,
-//   {
-//     name: 'Dr.S.Muneeswaran',
-//     key: 'Muneeswaran',
-//     title: 'Senior Scientist',
-//     details: 'Ph.D., M.E., M.Sc.,PGDCA',
-//     experience: 'Over 31 years Geological experience in various minerals like Iron ore, Manganese, Lignite, Gold, Diamond, Copper, Chromite, Limestone, Dolomite, Magnesite, Quartz etc…',
-//     image: '/images/team/person3.jpg',
-//     more: 'More about GULHANE:'
-//   }
-// ];
-
-// function About() {
-//   const navigate = useNavigate();
-//   return (
-//     <div style={{ position: "relative", top: -64 }}>
-//       <Carousel images={images} />
-//       <Box sx={{ background: '#f7f9fa', minHeight: '100vh', py: 6, marginBottom: '-64px'}}>
-//         <Box sx={{ maxWidth: 1300, mx: 'auto', p: 3, background: '#fff', borderRadius: 4, paddingBottom:'60px'  }}>
-//           <Typography variant="h4" align="center" fontWeight={700} gutterBottom color="primary.main">
-//             Who are We
-//           </Typography>
-//           <Typography variant="body1" color="text.secondary" mb={4}>
-//             Conceived by <b>PROFESSIONALS</b> with GLOBAL experience and a passion for new ideas, <b>GLOBAL ENVIRONMENT & MINING SERVICES</b> has a strong team of dedicated and highly experienced Mining Engineers, Geologists, Environment Engineers, Surveyors and Software experts with over 20–27 years of experience.
-//           </Typography>
-//           <Typography variant="body1" color="text.secondary" mb={4}>
-//             We employ enthusiastic, talented staff with unique skills and a deep drive that has enabled us to quickly set impeccable standard in the mining industry with total commitment to Safety, Environment and Society to establish “Pleasant” Mining Operations with Sustainable development.
-//           </Typography>
-//           <Typography variant="h4" align="center" fontWeight={600} mt={6} mb={3} color="primary.main">
-//             Management Team
-//           </Typography>
-//           <Grid container spacing={4} justifyContent="space-evenly">
-//             {team.map((member) => (
-//               <Grid item xs={12} sm={6} md={4} key={member.name}>
-//                 <Card sx={{ borderRadius: 3, boxShadow: 2, height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', p: 2, width:'250px' }}>
-//                   <Avatar src={member.image} sx={{ width: 120, height: 120, mb: 2 }} />
-//                   <Typography variant="h6" fontWeight={700} align="center">
-//                     {member.name}
-//                   </Typography>
-//                   <Typography variant="subtitle2" color="primary" align="center">
-//                     {member.title}
-//                   </Typography>
-//                   <Typography variant="body2" color="text.secondary" align="center" mb={1}>
-//                     {member.details}
-//                   </Typography>
-//                   <Button variant="contained" size="small" sx={{ mt: 'auto' }} onClick={() => navigate(`/team/${member.key}`)}>
-//                     More about {member.name.split(' ')[0]}
-//                   </Button>
-//                 </Card>
-//               </Grid>
-//             ))}
-//           </Grid>
-//         </Box>
-//       </Box>
-//     </div>
-//   );
-// }
-
-// export default About;
-
 import React from 'react';
-import { Box, Typography, Card, CardContent, Avatar, Grid } from '@mui/material';
-import PersonIcon from '@mui/icons-material/Person';
+import { Box, Typography, Card, Avatar, Button } from '@mui/material';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import Carousel from "./components/Carousel";
-import Button from '@mui/material/Button';
 import { useNavigate } from 'react-router-dom';
 import { defaultContent as content } from "../content";
 
@@ -106,53 +10,177 @@ const images = [
   "/images/Top Slider/mining pictures 3.jpg",
   "/images/Top Slider/mining pictures 4.jpg",
   "/images/Top Slider/mining picture 5.jpg",
-  "/images/slider-03.jpg", // This one is in src, so you can import as before if needed
+  "/images/slider-03.jpg",
   "/images/Top Slider/mining pictures 6.jpg"
 ];
 
 function About() {
   const navigate = useNavigate();
+
   return (
-    <div style={{ position: "relative", top: -64 }}>
+    <div>
       <Carousel images={images} />
-      <Box sx={{ background: '#f7f9fa', minHeight: '100vh', py: 6, marginBottom: '-64px'}}>
-        <Box sx={{ maxWidth: 1300, mx: 'auto', p: 3, background: '#fff', borderRadius: 4, paddingBottom:'60px'  }}>
-          <Typography variant="h4" align="center" fontWeight={700} gutterBottom color="primary.main">
-            {content.about.whoAreWe}
-          </Typography>
-          <Typography variant="body1" color="text.secondary" mb={4}>
-            {content.about.intro}
-          </Typography>
-          <Typography variant="body1" color="text.secondary" mb={4}>
-            {content.about.staffNote}
-          </Typography>
-          <Typography variant="h4" align="center" fontWeight={600} mt={6} mb={3} color="primary.main">
-            {content.about.managementTeamHeading}
-          </Typography>
-          {/* Team Section */}
-          <Grid container spacing={4} justifyContent="space-evenly">
+
+      <section className="gems-section gems-section--page">
+        <div className="gems-container">
+          {/* Who Are We Card */}
+          <Box
+            sx={{
+              backgroundColor: "#ffffff",
+              border: "1px solid #dde2da",
+              borderRadius: "16px",
+              boxShadow: "0 4px 16px rgba(11, 46, 34, 0.05)",
+              p: { xs: 3, md: 5 },
+              mb: 6
+            }}
+          >
+            <div className="gems-section-header" style={{ marginBottom: 28 }}>
+              <span className="gems-section-eyebrow">About GEMS</span>
+              <h1 className="gems-section-title">{content.about.whoAreWe}</h1>
+              <div className="gems-section-rule" />
+            </div>
+
+            <div className="gems-intro-paragraphs">
+              <p className="gems-intro-lead">{content.about.intro}</p>
+              <p className="gems-intro-body">{content.about.staffNote}</p>
+            </div>
+          </Box>
+
+          {/* Management Team Section */}
+          <div className="gems-section-header">
+            <span className="gems-section-eyebrow">Leadership</span>
+            <h2 className="gems-section-title">{content.about.managementTeamHeading}</h2>
+            <div className="gems-section-rule" />
+          </div>
+
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: {
+                xs: "1fr",
+                sm: "repeat(2, minmax(0, 1fr))",
+                md: "repeat(3, minmax(0, 1fr))"
+              },
+              gap: 3,
+              alignItems: "stretch"
+            }}
+          >
             {content.about.team.map((member) => (
-              <Grid item xs={12} sm={6} md={4} key={member.name} sx={{ marginBottom: '20px' }}>
-                <Card sx={{ borderRadius: 3, boxShadow: 2, height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', p: 2, width:'250px' }}>
-                  <Avatar src={member.image} sx={{ width: 120, height: 120, mb: 2 }} />
-                  <Typography variant="h6" fontWeight={700} align="center">
-                    {member.name}
-                  </Typography>
-                  <Typography variant="subtitle2" color="primary" align="center">
-                    {member.title}
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary" align="center" mb={1}>
-                    {member.details}
-                  </Typography>
-                  <Button variant="contained" size="small" sx={{ mt: 'auto' }} onClick={() => navigate(`/team/${member.key}`)}>
-                    More about {member.name.split(' ')[0]}
-                  </Button>
-                </Card>
-              </Grid>
+              <Card
+                key={member.name}
+                elevation={0}
+                sx={{
+                  width: '100%',
+                  borderRadius: "16px",
+                  border: "1px solid #dde2da",
+                  backgroundColor: "#ffffff",
+                  boxShadow: "0 2px 10px rgba(11, 46, 34, 0.05)",
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  p: 3.5,
+                  transition: "transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease",
+                  position: "relative",
+                  overflow: "hidden",
+                  "&::before": {
+                    content: '""',
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: "4px",
+                    background: "linear-gradient(90deg, #165a42, #d4821b)"
+                  },
+                  "&:hover": {
+                    transform: "translateY(-5px)",
+                    boxShadow: "0 12px 28px rgba(11, 46, 34, 0.11)",
+                    borderColor: "#c0c8bc"
+                  }
+                }}
+              >
+                <Avatar
+                  src={member.image}
+                  alt={member.name}
+                  sx={{
+                    width: 124,
+                    height: 124,
+                    mb: 2.5,
+                    border: "4px solid #eef6f2",
+                    boxShadow: "0 4px 14px rgba(11, 46, 34, 0.14)"
+                  }}
+                />
+                <Typography
+                  variant="h6"
+                  align="center"
+                  sx={{
+                    fontFamily: "var(--font-display)",
+                    fontWeight: 700,
+                    color: "#0b2e22",
+                    fontSize: "1.1rem",
+                    mb: 0.5
+                  }}
+                >
+                  {member.name}
+                </Typography>
+                <Typography
+                  variant="subtitle2"
+                  align="center"
+                  sx={{
+                    color: "#b4690e",
+                    fontWeight: 700,
+                    fontSize: "0.76rem",
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
+                    mb: 1.5
+                  }}
+                >
+                  {member.title}
+                </Typography>
+                <Box
+                  sx={{
+                    backgroundColor: "#eef6f2",
+                    color: "#114232",
+                    borderRadius: "999px",
+                    px: 1.75,
+                    py: 0.6,
+                    fontSize: "0.78rem",
+                    fontWeight: 600,
+                    textAlign: "center",
+                    mb: 2.5,
+                    lineHeight: 1.4
+                  }}
+                >
+                  {member.details}
+                </Box>
+                <Button
+                  variant="contained"
+                  size="small"
+                  endIcon={<ArrowForwardIcon fontSize="small" />}
+                  onClick={() => navigate(`/team/${member.key}`)}
+                  sx={{
+                    mt: 'auto',
+                    backgroundColor: "#114232",
+                    color: "#ffffff",
+                    textTransform: "none",
+                    fontFamily: "var(--font-display)",
+                    fontWeight: 600,
+                    borderRadius: "8px",
+                    px: 2.25,
+                    py: 1,
+                    boxShadow: "none",
+                    "&:hover": {
+                      backgroundColor: "#165a42",
+                      boxShadow: "0 4px 12px rgba(17, 66, 50, 0.22)"
+                    }
+                  }}
+                >
+                  More about {member.name.split(' ')[0]}
+                </Button>
+              </Card>
             ))}
-          </Grid>
-        </Box>
-      </Box>
+          </Box>
+        </div>
+      </section>
     </div>
   );
 }

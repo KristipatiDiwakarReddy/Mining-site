@@ -1,89 +1,148 @@
+/* Services Section — Clean responsive card grid */
+
 .services-container {
-  padding: 2rem;
-  background-color: #f9f9f9;
+  padding: 64px 24px;
+  background-color: var(--bg-page, #f5f6f3);
 }
 
-.services-container h2 {
-  text-align: center;
-  font-size: 2rem;
-  margin-bottom: 2rem;
+.services-inner {
+  max-width: var(--container-max, 1240px);
+  margin: 0 auto;
 }
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 5.5rem;
-  justify-items: center;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
 }
 
 .service-card {
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-  padding: 1rem;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, #dde2da);
+  border-radius: var(--radius-lg, 14px);
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(11, 46, 34, 0.05));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   text-align: center;
   cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  width: 100%;
-  max-width: 200px;
+  transition: transform var(--transition-base, 280ms ease),
+    box-shadow var(--transition-base, 280ms ease),
+    border-color var(--transition-base, 280ms ease);
+  position: relative;
+}
+
+.service-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand-700, #165a42), var(--accent-500, #d4821b));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--transition-base, 280ms ease);
 }
 
 .service-card:hover {
-  transform: translateY(-6px) scale(1.03);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md, 0 8px 24px rgba(11, 46, 34, 0.1));
+  border-color: var(--brand-100, #d8ebe2);
 }
 
-.service-title {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: #333;
+.service-card:hover::after {
+  transform: scaleX(1);
+}
+
+.service-card:focus-visible {
+  outline: 2px solid var(--brand-700, #165a42);
+  outline-offset: 2px;
+}
+
+.service-image-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--bg-surface-alt, #ecefe9);
+  position: relative;
 }
 
 .service-image {
   width: 100%;
-  height: auto;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  margin-bottom: 1rem;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.accreditations-section {
-  padding: 40px 20px;
-  background-color: #f1f1f1;
-  text-align: center;
+.service-card:hover .service-image {
+  transform: scale(1.06);
 }
 
-.accreditations-section h2 {
-  font-size: 2rem;
-  margin-bottom: 30px;
-}
-
-.accreditations-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 40px;
-  justify-items: center;
+.service-card-body {
+  padding: 16px 14px 18px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 1;
 }
 
-@media (max-width: 600px) {
-  .accreditations-grid {
-    margin: 10px;
+.service-title {
+  font-family: var(--font-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--brand-900, #0b2e22);
+  margin: 0;
+}
+
+.service-card-link {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--brand-600, #1e7354);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color var(--transition-fast, 180ms ease), gap var(--transition-fast, 180ms ease);
+}
+
+.service-card:hover .service-card-link {
+  color: var(--accent-600, #b4690e);
+  gap: 7px;
+}
+
+@media (max-width: 1120px) {
+  .services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
   }
 }
 
-.accreditation-image {
-  width: 200px;
-  height: auto;
-  object-fit: contain;
-  transition: transform 0.3s ease;
+@media (max-width: 720px) {
+  .services-container {
+    padding: 44px 16px;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .service-card-body {
+    padding: 12px 10px 14px;
+  }
+
+  .service-title {
+    font-size: 0.86rem;
+  }
 }
 
-.accreditation-image:hover {
-  transform: scale(1.05);
+@media (max-width: 420px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
 }
-
-

@@ -25,7 +25,11 @@ const Login = () => {
   return (
     <div className="login-bg">
       <div className="login-card">
-        <h2>{content.login.heading}</h2>
+        <div className="login-logo-wrap">
+          <img src={require("../logo.jpg")} alt="GEMS Logo" className="login-logo" />
+        </div>
+        <span className="login-eyebrow">GEMS Portal</span>
+        <h2 className="login-title">{content.login.heading}</h2>
         <form onSubmit={handleSubmit} className="login-form">
           <input
             type="email"
@@ -34,7 +38,7 @@ const Login = () => {
             onChange={(e) => setEmail(e.target.value)}
             required
             className="login-input"
-          /><br />
+          />
           <input
             type="password"
             placeholder={content.login.passwordPlaceholder}
@@ -42,7 +46,7 @@ const Login = () => {
             onChange={(e) => setPassword(e.target.value)}
             required
             className="login-input"
-          /><br />
+          />
           <button type="submit" className="login-btn">{content.login.button}</button>
         </form>
         {error && <p className="login-error">{content.login.error}</p>}
@@ -53,57 +57,94 @@ const Login = () => {
           display: flex;
           align-items: center;
           justify-content: center;
-          background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+          padding: 110px 16px 60px;
+          background: linear-gradient(135deg, #0b2e22 0%, #165a42 52%, #0b2e22 100%);
         }
         .login-card {
-          background: #fff;
-          padding: 2.5rem 2rem 2rem 2rem;
-          border-radius: 18px;
-          box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
-          min-width: 340px;
-          max-width: 90vw;
+          background: #ffffff;
+          padding: 2.5rem 2.25rem;
+          border-radius: 16px;
+          border-top: 4px solid #d4821b;
+          box-shadow: 0 20px 50px rgba(7, 30, 22, 0.35);
+          width: 100%;
+          max-width: 400px;
           text-align: center;
+        }
+        .login-logo-wrap {
+          display: inline-flex;
+          padding: 6px 12px;
+          border-radius: 10px;
+          border: 1px solid #dde2da;
+          margin-bottom: 14px;
+        }
+        .login-logo {
+          height: 44px;
+          width: auto;
+          display: block;
+        }
+        .login-eyebrow {
+          display: block;
+          font-size: 0.74rem;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: #b4690e;
+          margin-bottom: 4px;
+        }
+        .login-title {
+          font-family: var(--font-display);
+          font-size: 1.55rem;
+          font-weight: 800;
+          color: #0b2e22;
+          margin: 0 0 1.5rem;
         }
         .login-form {
           display: flex;
           flex-direction: column;
-          gap: 1.1rem;
+          gap: 1rem;
         }
         .login-input {
-          padding: 0.7rem 1rem;
-          border: 1px solid #d1d5db;
-          border-radius: 8px;
-          font-size: 1rem;
+          padding: 0.8rem 1rem;
+          border: 1px solid #c0c8bc;
+          border-radius: 10px;
+          font-size: 0.96rem;
+          font-family: var(--font-body);
+          color: #17201d;
+          background: #f5f6f3;
           outline: none;
-          transition: border 0.2s;
+          transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
         }
         .login-input:focus {
-          border: 1.5px solid #4f8cff;
-          box-shadow: 0 0 0 2px #e0eafc;
+          border-color: #165a42;
+          background: #ffffff;
+          box-shadow: 0 0 0 3px rgba(22, 90, 66, 0.14);
         }
         .login-btn {
-          background: linear-gradient(90deg, #4f8cff 0%, #38b6ff 100%);
-          color: #fff;
+          background: #114232;
+          color: #ffffff;
           border: none;
-          border-radius: 8px;
-          padding: 0.8rem 0;
-          font-size: 1.1rem;
-          font-weight: 600;
+          border-radius: 10px;
+          padding: 0.85rem 0;
+          font-size: 1rem;
+          font-family: var(--font-display);
+          font-weight: 700;
           cursor: pointer;
-          box-shadow: 0 2px 8px rgba(79, 140, 255, 0.08);
-          transition: background 0.2s, transform 0.1s;
+          margin-top: 0.25rem;
+          transition: background 0.2s, transform 0.15s;
         }
         .login-btn:hover {
-          background: linear-gradient(90deg, #38b6ff 0%, #4f8cff 100%);
-          transform: translateY(-2px) scale(1.03);
+          background: #165a42;
+          transform: translateY(-1px);
         }
         .login-error {
-          color: #e74c3c;
-          background: #fff0f0;
-          border-radius: 6px;
-          padding: 0.5rem 1rem;
+          color: #9e2a2b;
+          background: #fdf2f2;
+          border: 1px solid #f5c2c2;
+          border-radius: 8px;
+          padding: 0.6rem 1rem;
           margin-top: 1rem;
-          font-size: 0.98rem;
+          font-size: 0.9rem;
+          font-weight: 500;
         }
       `}</style>
     </div>

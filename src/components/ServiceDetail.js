@@ -1,8 +1,10 @@
 import React from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { defaultContent as content } from '../content';
 import Carousel from "../pages/components/Carousel";
 import MultiCarousel from 'react-multi-carousel';
+import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import 'react-multi-carousel/lib/styles.css';
 
 const ServiceDetail = () => {
@@ -10,48 +12,55 @@ const ServiceDetail = () => {
   const service = content.servicesDetails[slug];
 
   if (!service) {
-    return <div>Service not found</div>;
+    return (
+      <div className="gems-section" style={{ minHeight: "60vh", paddingTop: "130px", textAlign: "center" }}>
+        <h1 className="gems-section-title">Service not found</h1>
+        <Link to="/services" style={{ color: "var(--brand-700)", fontWeight: 600 }}>
+          Back to Services
+        </Link>
+      </div>
+    );
   }
 
-  // Helper to render details
   const renderDetails = (details) => {
     if (Array.isArray(details)) {
       return (
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+        <ul className="gems-detail-list">
           {details.map((detail, index) => (
-            <li key={index} style={{
-              padding: '12px 0',
-              borderBottom: index < details.length - 1 ? '1px solid #eee' : 'none',
-              fontSize: '1.1rem',
-              color: '#555',
-              display: 'flex',
-              alignItems: 'center'
-            }}>
-              <span style={{ marginRight: '10px', color: '#4CAF50', fontSize: '1.2rem' }}>•</span>
-              {detail}
+            <li key={index} className="gems-detail-item">
+              <span className="gems-detail-bullet">
+                <CheckCircleOutlineIcon sx={{ fontSize: 18 }} />
+              </span>
+              <span>{detail}</span>
             </li>
           ))}
         </ul>
       );
     } else if (typeof details === 'object' && details !== null) {
-      // For laboratory: details is an object with subheadings
       return (
-        <div>
-          {Object.entries(details).map(([section, items], idx) => (
-            <div key={section} style={{ marginBottom: '28px' }}>
-              <div style={{ fontWeight: 'bold', fontSize: '1.2rem', margin: '18px 0 10px 0' }}>{section}:</div>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
+          {Object.entries(details).map(([section, items]) => (
+            <div key={section}>
+              <h3
+                style={{
+                  fontFamily: "var(--font-display)",
+                  fontSize: "1.18rem",
+                  fontWeight: 700,
+                  color: "var(--brand-900)",
+                  margin: "0 0 14px",
+                  paddingLeft: "12px",
+                  borderLeft: "3px solid var(--accent-500)"
+                }}
+              >
+                {section}
+              </h3>
+              <ul className="gems-detail-list">
                 {items.map((item, i) => (
-                  <li key={i} style={{
-                    padding: '10px 0',
-                    borderBottom: i < items.length - 1 ? '1px solid #eee' : 'none',
-                    fontSize: '1.1rem',
-                    color: '#555',
-                    display: 'flex',
-                    alignItems: 'center'
-                  }}>
-                    <span style={{ marginRight: '10px', color: '#4CAF50', fontSize: '1.2rem' }}>•</span>
-                    {item}
+                  <li key={i} className="gems-detail-item">
+                    <span className="gems-detail-bullet">
+                      <CheckCircleOutlineIcon sx={{ fontSize: 18 }} />
+                    </span>
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
@@ -64,7 +73,6 @@ const ServiceDetail = () => {
     }
   };
 
-  // Carousel responsive config for multi-item carousel
   const responsive = {
     superLargeDesktop: { breakpoint: { max: 4000, min: 1200 }, items: 4 },
     desktop: { breakpoint: { max: 1200, min: 900 }, items: 3 },
@@ -73,49 +81,61 @@ const ServiceDetail = () => {
   };
 
   return (
-    <>
-      <div style={{ position: "relative", top: -64 }}>
-        {/* Carousel for service images */}
-        {service.images && Array.isArray(service.images) && service.images.length > 0 && (
-          <Carousel images={service.images} />
-        )}
-        <div style={{ padding: '40px 20px', maxWidth: '1200px', margin: '0 auto' }}>
-          <h1 style={{
-            fontSize: '2.5rem',
-            color: '#333',
-            marginBottom: '20px',
-            textAlign: 'center'
-          }}>{service.title}</h1>
+    <div>
+      {service.images && Array.isArray(service.images) && service.images.length > 0 && (
+        <Carousel images={service.images} />
+      )}
 
-          <p style={{
-            fontSize: '1.2rem',
-            color: '#666',
-            marginBottom: '40px',
-            textAlign: 'center'
-          }}>{service.description}</p>
+      <section className="gems-section gems-section--page">
+        <div className="gems-container">
+          <div style={{ marginBottom: 20 }}>
+            <Link
+              to="/services"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                textDecoration: "none",
+                color: "var(--brand-700)",
+                fontWeight: 600,
+                fontSize: "0.9rem"
+              }}
+            >
+              <ArrowBackIcon sx={{ fontSize: 16 }} /> All Services
+            </Link>
+          </div>
 
-          <div style={{
-            backgroundColor: '#f9f9f9',
-            padding: '30px',
-            borderRadius: '10px',
-            boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
-          }}>
-            <h2 style={{
-              fontSize: '1.8rem',
-              color: '#444',
-              marginBottom: '20px'
-            }}>Our Services Include:</h2>
+          <div className="gems-section-header" style={{ marginBottom: 32 }}>
+            <span className="gems-section-eyebrow">GEMS Expertise</span>
+            <h1 className="gems-section-title">{service.title}</h1>
+            <div className="gems-section-rule" />
+            {service.description && (
+              <p className="gems-section-subtitle">{service.description}</p>
+            )}
+          </div>
+
+          <div className="gems-detail-card">
+            <h2
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "1.35rem",
+                fontWeight: 700,
+                color: "var(--brand-900)",
+                margin: "0 0 22px"
+              }}
+            >
+              Our Services Include
+            </h2>
             {renderDetails(service.details)}
           </div>
 
-          {/* New multi-item carousel below renderDetails */}
-          <div style={{ margin: '40px 0' }}>
-            <h2 style={{ fontSize: '1.5rem', color: '#1976d2', marginBottom: 20 }}>Gallery</h2>
-            <style>{`
-              .react-multi-carousel-list {
-                height: 250px !important;
-              }
-            `}</style>
+          <div className="gems-gallery-group gems-multi-carousel" style={{ marginTop: 32, marginBottom: 0 }}>
+            <div className="gems-gallery-group-header">
+              <h2 className="gems-gallery-group-title">Gallery</h2>
+              <span className="gems-gallery-count">
+                {(service.galleryImages || service.images || []).length} photos
+              </span>
+            </div>
             <MultiCarousel
               responsive={responsive}
               infinite
@@ -127,25 +147,21 @@ const ServiceDetail = () => {
               itemClass="carousel-item-padding-40-px"
             >
               {(service.galleryImages || service.images || []).map((img, idx) => (
-                <div key={idx} style={{ padding: 10 }}>
-                  <img
-                    src={img}
-                    alt={`Gallery ${service.title} ${idx + 1}`}
-                    style={{
-                      width: '100%',
-                      height: 200,
-                      objectFit: 'cover',
-                      borderRadius: 12,
-                      boxShadow: '0 2px 8px rgba(0,0,0,0.08)'
-                    }}
-                  />
+                <div key={idx} className="gems-gallery-tile">
+                  <div className="gems-gallery-img-wrap">
+                    <img
+                      src={img}
+                      alt={`Gallery ${service.title} ${idx + 1}`}
+                      className="gems-gallery-img"
+                    />
+                  </div>
                 </div>
               ))}
             </MultiCarousel>
           </div>
         </div>
-      </div>
-    </>
+      </section>
+    </div>
   );
 };
 

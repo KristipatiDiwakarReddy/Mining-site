@@ -1,76 +1,84 @@
-// src/components/Carousel.js
-import React, { useState, useEffect } from "react";
+// src/pages/components/Carousel.js
+import React, { useState, useEffect, useCallback } from "react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
-
-const Carousel = ({images}) => {
+const Carousel = ({ images }) => {
   const [current, setCurrent] = useState(0);
+  const count = images ? images.length : 0;
 
-  const prevSlide = () => {
-    setCurrent((prev) => (prev === 0 ? images.length - 1 : prev - 1));
-  };
+  const prevSlide = useCallback(() => {
+    if (!count) return;
+    setCurrent((prev) => (prev === 0 ? count - 1 : prev - 1));
+  }, [count]);
 
-  const nextSlide = () => {
-    setCurrent((prev) => (prev === images.length - 1 ? 0 : prev + 1));
-  };
+  const nextSlide = useCallback(() => {
+    if (!count) return;
+    setCurrent((prev) => (prev === count - 1 ? 0 : prev + 1));
+  }, [count]);
 
   useEffect(() => {
-    const interval = setInterval(nextSlide, 5000); // Auto slide every 5 seconds
+    if (count <= 1) return;
+    const interval = setInterval(nextSlide, 5000);
     return () => clearInterval(interval);
-  }, []);
+  }, [count, nextSlide]);
+
+  if (!count) return null;
 
   return (
-    <div style={styles.carouselContainer}>
-      <img src={images[current]} alt="slide" style={styles.image} />
-      <button onClick={prevSlide} style={styles.leftArrow}>
-        <FaChevronLeft />
-      </button>
-      <button onClick={nextSlide} style={styles.rightArrow}>
-        <FaChevronRight />
-      </button>
+    <div className="gems-hero-carousel" role="region" aria-label="Featured mining photography">
+      {images.map((src, idx) => (
+        <div
+          key={`${src}-${idx}`}
+          className={`gems-hero-slide${idx === current ? " gems-hero-slide--active" : ""}`}
+        >
+          <img
+            src={src}
+            alt={`Mining operations slide ${idx + 1}`}
+            className="gems-hero-image"
+          />
+        </div>
+      ))}
+
+      <div className="gems-hero-scrim" />
+
+      {count > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={prevSlide}
+            aria-label="Previous slide"
+            className="gems-hero-arrow gems-hero-arrow--left"
+          >
+            <FaChevronLeft />
+          </button>
+          <button
+            type="button"
+            onClick={nextSlide}
+            aria-label="Next slide"
+            className="gems-hero-arrow gems-hero-arrow--right"
+          >
+            <FaChevronRight />
+          </button>
+
+          <div className="gems-hero-dots" role="tablist" aria-label="Select slide">
+            {images.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                role="tab"
+                aria-selected={idx === current}
+                aria-label={`Go to slide ${idx + 1}`}
+                onClick={() => setCurrent(idx)}
+                className={`gems-hero-dot${idx === current ? " gems-hero-dot--active" : ""}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+
+      <div className="gems-hero-bottom-bar" />
     </div>
   );
-};
-
-const styles = {
-  carouselContainer: {
-    position: "relative",
-    width: "100%",
-    height: "400px",
-    overflow: "hidden",
-    boxShadow: "0 4px 8px rgba(0,0,0,0.3)",
-  },
-  image: {
-    width: "100%",
-    height: "100%",
-    objectFit: "cover",
-  },
-  leftArrow: {
-    position: "absolute",
-    top: "50%",
-    left: "10px",
-    transform: "translateY(-50%)",
-    backgroundColor: "rgba(0,0,0,0.5)",
-    color: "#fff",
-    border: "none",
-    borderRadius: "50%",
-    padding: "10px",
-    cursor: "pointer",
-    zIndex: 2,
-  },
-  rightArrow: {
-    position: "absolute",
-    top: "50%",
-    right: "10px",
-    transform: "translateY(-50%)",
-    backgroundColor: "rgba(0,0,0,0.5)",
-    color: "#fff",
-    border: "none",
-    borderRadius: "50%",
-    padding: "10px",
-    cursor: "pointer",
-    zIndex: 2,
-  },
 };
 
 export default Carousel;

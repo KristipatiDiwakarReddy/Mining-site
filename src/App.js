@@ -19,7 +19,11 @@ import TeamMember from './pages/TeamMember';
 
 const PrivateRoute = ({ children }) => {
   const { currentUser, loading } = useAuth();
-  if (loading) return <p>Loading...</p>;
+  if (loading) return (
+    <div style={{ minHeight: "60vh", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--brand-800)", fontWeight: 600 }}>
+      Loading...
+    </div>
+  );
   if (!currentUser) return <Navigate to="/login" />;
   return children;
 };
@@ -61,20 +65,24 @@ function App() {
 
   return (
       <Router>
-        <Header />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/accreditations" element={<Accreditations />} />
-          <Route path="/gallery" element={<Gallery />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/admin" element={ <PrivateRoute> <Admin /> </PrivateRoute> } />
-          <Route path="/login" element={<Login />} />
-          <Route path="/services/:slug" element={<ServiceDetail />} />
-          <Route path="/team/:name" element={<TeamMember />} />
-        </Routes>
-        <Footer/>
+        <div className="gems-app-shell">
+          <Header />
+          <main className="gems-main">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/accreditations" element={<Accreditations />} />
+              <Route path="/gallery" element={<Gallery />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/admin" element={ <PrivateRoute> <Admin /> </PrivateRoute> } />
+              <Route path="/login" element={<Login />} />
+              <Route path="/services/:slug" element={<ServiceDetail />} />
+              <Route path="/team/:name" element={<TeamMember />} />
+            </Routes>
+          </main>
+          <Footer/>
+        </div>
       </Router>
   );
 }
