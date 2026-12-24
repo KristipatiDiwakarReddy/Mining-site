@@ -59,7 +59,7 @@ const ServicesSection = () => {
   const navigate = useNavigate();
 
   const handleCardClick = (service) => {
-    const slug = service.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9\-]/g, '');
+    const slug = service.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
     navigate(`/services/${slug}`);
   };
 

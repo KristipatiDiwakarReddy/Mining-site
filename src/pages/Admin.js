@@ -6,7 +6,6 @@ import { doc, getDoc, setDoc } from "firebase/firestore";
 import { defaultContent as content } from "../content";
 import { Box, Typography, Button, Paper, TextField, CircularProgress, Tabs, Tab, Accordion, AccordionSummary, AccordionDetails, Divider } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { useNavigate } from 'react-router-dom';
 
 const sectionOrder = [
   'header', 'footer', 'home', 'services', 'accreditations', 'gallery', 'about', 'contact', 'servicesDetails', 'login', 'admin', 'teamMembers'
@@ -25,7 +24,6 @@ const AdminPage = () => {
   const [stateContent, setStateContent] = useState(null);
   const [saving, setSaving] = useState(false);
   const [tab, setTab] = useState(0);
-  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchContent = async () => {
@@ -92,7 +90,6 @@ const AdminPage = () => {
         <Tabs
           value={tab}
           onChange={(_, v) => {
-            const selectedKey = sectionKeys[v];
             setTab(v);
           }}
           variant="scrollable"

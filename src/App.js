@@ -10,9 +10,9 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Admin from "./pages/Admin";
 import Login from "./pages/Login";
-import { setDefaultContent, defaultContent } from "./content";
+import { setDefaultContent } from "./content";
 import { db } from "./firebase";
-import { doc, getDoc, setDoc } from "firebase/firestore";
+import { doc, getDoc } from "firebase/firestore";
 import { useAuth } from "./hooks/useAuth";
 import ServiceDetail from './components/ServiceDetail';
 import TeamMember from './pages/TeamMember';
@@ -29,16 +29,13 @@ const PrivateRoute = ({ children }) => {
 };
 
 function App() {
-
-  const [loading, setLoading] = useState(true);
-  const [content, setContent] = useState(null);
+  const [, setContent] = useState(null);
   useEffect(() => {
     const fetchData = async () => {
       const snap = await getDoc(doc(db, "site_content", "content"));
       if (snap.exists()) {
         setDefaultContent(snap.data()); // sets the shared content
         setContent(snap.data());        // for rendering in this component
-        setLoading(false);
       }
     };
     fetchData();

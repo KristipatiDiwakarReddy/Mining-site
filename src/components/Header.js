@@ -20,7 +20,7 @@ import {
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { defaultContent as content } from "../content";
 
 const navItems = (content.header.nav || []).map(item => ({
@@ -36,7 +36,6 @@ const Header = () => {
   const location = useLocation();
   const [selectedTab, setSelectedTab] = useState(false);
   const [anchorEl, setAnchorEl] = useState(null);
-  const navigate = useNavigate();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -61,15 +60,6 @@ const Header = () => {
 
   const handleServicesHover = (event) => {
     setAnchorEl(event.currentTarget);
-  };
-
-  const handleServicesClick = (event) => {
-    if (anchorEl) {
-      setAnchorEl(null);
-      navigate("/services");
-    } else {
-      setAnchorEl(event.currentTarget);
-    }
   };
 
   const handleMenuClose = () => {

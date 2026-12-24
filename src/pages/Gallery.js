@@ -97,7 +97,7 @@ const Gallery = () => (
                   <div className="gems-gallery-img-wrap">
                     <img
                       src={img}
-                      alt={`${galleryTitles[idx]} Image ${i + 1}`}
+                      alt={`${galleryTitles[idx]} ${i + 1}`}
                       className="gems-gallery-img"
                     />
                   </div>
