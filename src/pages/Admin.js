@@ -82,13 +82,13 @@ const AdminPage = () => {
   const sectionKeys = sectionOrder.filter(key => key in stateContent).concat(Object.keys(stateContent).filter(k => !sectionOrder.includes(k)));
 
   return (
-    <div style={{ position: "relative", top: -64 }}>
+    <div>
       <Carousel images={images} />
-    <Box sx={{ p: { xs: 1, md: 4 }, maxWidth: 1100, mx: 'auto' }}>
-      <Typography variant="h3" align="center" fontWeight={700} color="primary" mb={4}>
+    <Box sx={{ p: { xs: 2, md: 5 }, maxWidth: 1120, mx: 'auto' }}>
+      <Typography variant="h4" align="center" fontWeight={800} sx={{ color: '#0b2e22', fontFamily: 'var(--font-display)', mb: 4 }}>
         {content.admin.heading}
       </Typography>
-      <Paper elevation={3} sx={{ p: { xs: 2, md: 4 }, borderRadius: 4 }}>
+      <Paper elevation={0} sx={{ p: { xs: 2, md: 4 }, borderRadius: '16px', border: '1px solid #dde2da', borderTop: '4px solid #165a42', boxShadow: '0 6px 24px rgba(11, 46, 34, 0.05)' }}>
         <Tabs
           value={tab}
           onChange={(_, v) => {

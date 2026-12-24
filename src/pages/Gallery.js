@@ -9,9 +9,10 @@ const images = [
   "/images/Top Slider/mining pictures 3.jpg",
   "/images/Top Slider/mining pictures 4.jpg",
   "/images/Top Slider/mining picture 5.jpg",
-  "/images/slider-03.jpg", // This one is in src, so you can import as before if needed
+  "/images/slider-03.jpg",
   "/images/Top Slider/mining pictures 6.jpg"
 ];
+
 const responsive = {
   superLargeDesktop: { breakpoint: { max: 4000, min: 1200 }, items: 4 },
   desktop: { breakpoint: { max: 1200, min: 900 }, items: 3 },
@@ -21,7 +22,6 @@ const responsive = {
 
 const galleryTitles = content.gallery.galleryTitles;
 
-// Example image arrays for each carousel (update with your actual image filenames)
 const galleryImages1 = [
   '/images/slider-02.jpg',
   '/images/slider-03.jpg',
@@ -61,55 +61,54 @@ const galleryImages4 = [
 ];
 
 const Gallery = () => (
-  <>
-  <div style={{ position: "relative", top: -64 }}>
-      <Carousel images={images} />
-  <div style={{ padding: '40px 0', backgroundColor: '#f1f1f1', marginBottom: -64 }}>
-    <h1 style={{ textAlign: 'center', color: '#1976d2', fontWeight: 700, marginBottom: 40 }}>{content.gallery.heading}</h1>
-    {[
-      galleryImages1,
-      galleryImages2,
-      galleryImages3,
-      galleryImages4
-    ].map((images, idx) => (
-      <div key={idx} style={{ margin: '40px auto', maxWidth: 1200 }}>
-        <h2 style={{ fontSize: '1.5rem', color: '#1976d2', marginBottom: 20 }}>{galleryTitles[idx]}</h2>
-        <style>{`
-              .react-multi-carousel-list {
-                height: 250px !important;
-              }
-          `}</style>
-        <MultiCarousel
-          responsive={responsive}
-          infinite
-          autoPlay={true}
-          autoPlaySpeed={5000}
-          arrows
-          showDots
-          containerClass={`gallery-carousel-${idx}`}
-          itemClass="carousel-item-padding-40-px"
-        >
-          {images.map((img, i) => (
-            <div key={i} style={{ padding: 10 }}>
-              <img
-                src={img}
-                alt={`${galleryTitles[idx]} Image ${i + 1}`}
-                style={{
-                  width: '100%',
-                  height: 200,
-                  objectFit: 'cover',
-                  borderRadius: 12,
-                  boxShadow: '0 2px 8px rgba(0,0,0,0.08)'
-                }}
-              />
+  <div>
+    <Carousel images={images} />
+    <section className="gems-section gems-section--page">
+      <div className="gems-container">
+        <div className="gems-section-header">
+          <span className="gems-section-eyebrow">Field &amp; Facility Showcase</span>
+          <h1 className="gems-section-title">{content.gallery.heading}</h1>
+          <div className="gems-section-rule" />
+        </div>
+
+        {[
+          galleryImages1,
+          galleryImages2,
+          galleryImages3,
+          galleryImages4
+        ].map((groupImages, idx) => (
+          <div key={idx} className="gems-gallery-group gems-multi-carousel">
+            <div className="gems-gallery-group-header">
+              <h2 className="gems-gallery-group-title">{galleryTitles[idx]}</h2>
+              <span className="gems-gallery-count">{groupImages.length} photos</span>
             </div>
-          ))}
-        </MultiCarousel>
+            <MultiCarousel
+              responsive={responsive}
+              infinite
+              autoPlay={true}
+              autoPlaySpeed={5000}
+              arrows
+              showDots
+              containerClass={`gallery-carousel-${idx}`}
+              itemClass="carousel-item-padding-40-px"
+            >
+              {groupImages.map((img, i) => (
+                <div key={i} className="gems-gallery-tile">
+                  <div className="gems-gallery-img-wrap">
+                    <img
+                      src={img}
+                      alt={`${galleryTitles[idx]} Image ${i + 1}`}
+                      className="gems-gallery-img"
+                    />
+                  </div>
+                </div>
+              ))}
+            </MultiCarousel>
+          </div>
+        ))}
       </div>
-    ))}
+    </section>
   </div>
-  </div>
-  </>
 );
 
 export default Gallery;

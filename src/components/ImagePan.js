@@ -1,53 +1,21 @@
 import React from "react";
-import "../css/ImagePan.css"; // CSS file
+import "../css/ImagePan.css";
 import img1 from "../images/pan.jpg";
 
-const repeatedImages = Array.from({ length: 10 }).fill(img1); // repeat the same image 10 times
+const repeatedImages = Array.from({ length: 10 }).fill(img1);
 
 const ImagePan = () => {
   return (
-    <div className="pan-container">
-      <div className="image-strip">
-        {repeatedImages.map((img, index) => (
-          <img key={index} src={img} alt={`slide-${index}`} />
-        ))}
+    <section className="pan-section" aria-label="Mining, geology, laboratory, and office operations">
+      <div className="pan-container">
+        <div className="image-strip">
+          {repeatedImages.map((img, index) => (
+            <img key={index} src={img} alt={`GEMS operations panorama ${index + 1}`} />
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 
 export default ImagePan;
-
-// const ImagePan = () => {
-//   return (
-//     <div className="pan-container">
-//       <div className="image-strip">
-//         <img src="../images/pan.jpg" alt="pan" />
-//         <img src="../images/pan.jpg" alt="pan-duplicate" />
-//       </div>
-//     </div>
-//   );
-// };
-
-
-
-// import React from "react";
-// import "./ImagePan.css";
-// import img1 from "../images/pan.jpg";
-
-// const repeatedImages = Array.from({ length: 10 }).fill(img1); // repeat the same image 10 times
-
-// const ImagePan = () => {
-//   return (
-//     <div className="pan-container">
-//       <div className="image-strip">
-//         {repeatedImages.map((img, index) => (
-//           <img key={index} src={img} alt={`slide-${index}`} />
-//         ))}
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default ImagePan;
-

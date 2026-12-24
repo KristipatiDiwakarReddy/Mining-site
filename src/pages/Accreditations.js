@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import Carousel from "./components/Carousel";
+import PictureAsPdfOutlinedIcon from '@mui/icons-material/PictureAsPdfOutlined';
 import "../css/Accreditations.css";
 import { defaultContent as content } from "../content";
 
@@ -8,47 +9,50 @@ const images = [
   "/images/Top Slider/mining pictures 3.jpg",
   "/images/Top Slider/mining pictures 4.jpg",
   "/images/Top Slider/mining picture 5.jpg",
-  "/images/slider-03.jpg", // This one is in src, so you can import as before if needed
+  "/images/slider-03.jpg",
   "/images/Top Slider/mining pictures 6.jpg"
 ];
 
 function Accreditations() {
-  // Set body background color to red on mount, reset on unmount
-  useEffect(() => {
-    const prev = document.body.style.backgroundColor;
-    document.body.style.backgroundColor = '#f1f1f1';
-    return () => {
-      document.body.style.backgroundColor = prev;
-    };
-  }, []);
-
-  // Helper: get PDF path for each accreditation
   const getPdfPath = (index) => `/pdfs/accreditation${index + 1}.pdf`;
 
   return (
-    <div style={{ position: "relative", top: -64 }}>
+    <div>
       <Carousel images={images} />
-      <div className="accreditations-section" style={{ position: 'relative', top: 25 }}>
-        <h2>{content.accreditations.heading}</h2>
-        <div className="accreditations-grid">
-          {[...Array(content.accreditations.count)].map((_, index) => (
-            <a
-              key={index}
-              href={getPdfPath(index)}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ display: 'block', background: "#ffffff" }}
-            >
-              <img
-                src={`/images/accreditation/accreditation${index + 1}.jpg`}
-                alt={`Accreditation ${index + 1}`}
-                className="accreditation-image"
-                style={{ cursor: 'pointer' }}
-              />
-            </a>
-          ))}
+      <section className="accreditations-section" style={{ backgroundColor: "var(--bg-page)", borderTop: "none" }}>
+        <div className="accreditations-inner">
+          <div className="gems-section-header">
+            <span className="gems-section-eyebrow">Standards &amp; Recognition</span>
+            <h1 className="gems-section-title">{content.accreditations.heading}</h1>
+            <div className="gems-section-rule" />
+            {content.accreditations.paragraph && (
+              <p className="gems-section-subtitle">{content.accreditations.paragraph}</p>
+            )}
+          </div>
+          <div className="accreditations-grid">
+            {[...Array(content.accreditations.count)].map((_, index) => (
+              <a
+                key={index}
+                href={getPdfPath(index)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="accreditation-card"
+              >
+                <div className="accreditation-image-wrap">
+                  <img
+                    src={`/images/accreditation/accreditation${index + 1}.jpg`}
+                    alt={`Accreditation ${index + 1}`}
+                    className="accreditation-image"
+                  />
+                </div>
+                <span className="accreditation-cta">
+                  <PictureAsPdfOutlinedIcon sx={{ fontSize: 14 }} /> View Certificate
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
