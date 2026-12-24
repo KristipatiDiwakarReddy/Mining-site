@@ -458,8 +458,10 @@ code {
   letter-spacing: -0.015em;
   line-height: 1.2;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+.gems-brand-title--short {
+  display: none;
 }
 
 .gems-brand-subtitle {
@@ -471,6 +473,7 @@ code {
   opacity: 0.82;
   line-height: 1.2;
   margin-top: 2px;
+  white-space: nowrap;
 }
 
 /* Footer */
@@ -741,6 +744,18 @@ code {
 }
 
 /* Responsive adjustments */
+@media (max-width: 1120px) {
+  .gems-brand-title--full {
+    display: none;
+  }
+
+  .gems-brand-title--short {
+    display: block;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+  }
+}
+
 @media (max-width: 960px) {
   .gems-intro-highlights {
     grid-template-columns: repeat(2, 1fr);

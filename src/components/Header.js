@@ -90,13 +90,14 @@ const Header = () => {
       >
         <Toolbar
           sx={{
-            maxWidth: "1280px",
+            maxWidth: "1360px",
             width: "100%",
             mx: "auto",
             minHeight: { xs: 64, md: 74 },
-            px: { xs: 2, md: 3 },
+            px: { xs: 1.5, sm: 2, lg: 3 },
             justifyContent: "space-between",
-            gap: 2
+            gap: { xs: 1, md: 1.5, lg: 2 },
+            boxSizing: "border-box"
           }}
         >
           <Link to="/" className="gems-header-brand" style={{ color: "#ffffff" }}>
@@ -108,8 +109,11 @@ const Header = () => {
               />
             </span>
             <span className="gems-brand-text">
-              <span className="gems-brand-title" style={{ color: "#ffffff" }}>
+              <span className="gems-brand-title gems-brand-title--full" style={{ color: "#ffffff" }}>
                 {content.header.title || "Loading..."}
+              </span>
+              <span className="gems-brand-title gems-brand-title--short" style={{ color: "#ffffff" }}>
+                GEMS LLP
               </span>
               <span className="gems-brand-subtitle" style={{ color: "rgba(255,255,255,0.8)" }}>
                 ISO Certified Consultancy
@@ -121,6 +125,7 @@ const Header = () => {
           {!isMobile && (
             <Tabs
               value={selectedTab}
+              variant="standard"
               textColor="inherit"
               TabIndicatorProps={{
                 style: {
@@ -130,21 +135,28 @@ const Header = () => {
                 }
               }}
               sx={{
+                flexShrink: 0,
                 minHeight: 74,
+                overflow: "visible",
+                "& .MuiTabs-scroller": {
+                  overflow: "visible !important"
+                },
                 "& .MuiTabs-flexContainer": {
                   alignItems: "center",
-                  height: "100%"
+                  height: "100%",
+                  gap: { md: 0.25, lg: 0.5 }
                 },
                 "& .MuiTab-root": {
                   textTransform: "none",
                   fontFamily: "var(--font-body)",
-                  fontSize: "0.92rem",
+                  fontSize: { md: "0.86rem", lg: "0.92rem" },
                   fontWeight: 500,
                   letterSpacing: "0.01em",
                   color: "rgba(255, 255, 255, 0.88) !important",
                   opacity: 1,
                   minWidth: "auto",
-                  px: 1.75,
+                  whiteSpace: "nowrap",
+                  px: { md: 1.15, lg: 1.6 },
                   minHeight: 74,
                   transition: "color 180ms ease"
                 },
@@ -165,14 +177,15 @@ const Header = () => {
                       display: "flex",
                       alignItems: "center",
                       position: "relative",
-                      height: "100%"
+                      height: "100%",
+                      flexShrink: 0
                     }}
                   >
                     <Tab
                       label={item.label}
                       component={Link}
                       to={item.path}
-                      sx={{ pr: 0.75 }}
+                      sx={{ pr: { md: 0.5, lg: 0.75 } }}
                     />
                     <IconButton
                       size="small"
@@ -182,7 +195,7 @@ const Header = () => {
                         color: "rgba(255, 255, 255, 0.86)",
                         p: 0.25,
                         ml: -0.75,
-                        mr: 0.75,
+                        mr: { md: 0.25, lg: 0.5 },
                         "&:hover": {
                           color: "#e5a03f",
                           backgroundColor: "rgba(255, 255, 255, 0.08)"
